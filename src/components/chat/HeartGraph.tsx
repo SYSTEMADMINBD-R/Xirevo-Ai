@@ -7,6 +7,7 @@ import {
 } from "@/components/ui/dialog";
 import { motion } from "framer-motion";
 import { Heart } from "lucide-react";
+import { SongPlayer } from "@/components/chat/SongPlayer";
 
 /** The equation printed under the plot. */
 export const HEART_EQUATION = "(x² + y² − 1)³ − x²y³ = 0";
@@ -63,7 +64,7 @@ export function HeartGraphDialog({
 }) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[92dvh] max-w-[calc(100%-1.5rem)] overflow-y-auto border-rose-400/25 bg-[#0a0c11] p-0 sm:max-w-md">
+      <DialogContent className="flex! max-h-[92dvh] max-w-[calc(100%-1.5rem)] flex-col overflow-y-auto border-rose-400/25 bg-[#0a0c11] p-0 sm:max-w-md">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0"
@@ -236,6 +237,8 @@ export function HeartGraphDialog({
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 2, duration: 0.5 }}
         >
+          {/* the /graph theme — starts as soon as this dialog opens */}
+          <SongPlayer className="mb-3" />
           <p className="text-[13px] leading-6 text-foreground/85">
             Every point on this curve spells the same name —{" "}
             <span className="font-semibold text-rose-300">Romoni</span>.
